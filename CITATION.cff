@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use HearMP4 in your workflow or tooling, please cite it as below."
+title: "HearMP4: Instant Audio-Synced MP4/MOV Video Player for VS Code"
+version: 0.1.0
+date-released: 2026-12-10
+license: MIT
+repository-code: "https://github.com/Mingrui-Huang2001/hear-mp4"
+authors:
+  - family-names: Huang
+    given-names: Mingrui
+keywords:
+  - vscode-extension
+  - mp4
+  - aac
+  - video-player
+  - ffmpeg

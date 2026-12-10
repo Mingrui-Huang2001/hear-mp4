@@ -1,0 +1,7 @@
+# HearMP4 (hear-mp4)
+
+> Zero-dependency VS Code Custom Editor extension that unmutes `.mp4`, `.mov`, `.m4v`, and `.mkv` videos inside VS Code with `0 ms` instant video first-paint and ~200 ms background `AAC`/`AC3` sidecar WAV audio decoding via local `ffmpeg`.
+
+- Repository: https://github.com/Mingrui-Huang2001/hear-mp4
+- Entrypoint: `src/extension.ts` (single-file architecture: pure-Node `moov` atom sniffer + zero-copy HTML5 `<video>` + synced sidecar `<audio>` + HEVC fallback + frame-stepping review controls)
+- License: MIT

@@ -1,0 +1,113 @@
+{
+  "name": "hear-mp4",
+  "displayName": "HearMP4 - Instant Audio-Synced Video Player for VS Code",
+  "description": "Unmute MP4, MOV, M4V, and MKV videos inside VS Code with 0ms instant first-frame video paint and automatic background AAC/AC3 sidecar audio decoding.",
+  "version": "0.1.0",
+  "publisher": "Mingrui-Huang2001",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mingrui-Huang2001/hear-mp4.git"
+  },
+  "homepage": "https://github.com/Mingrui-Huang2001/hear-mp4#readme",
+  "bugs": {
+    "url": "https://github.com/Mingrui-Huang2001/hear-mp4/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "mp4",
+    "video",
+    "audio",
+    "aac",
+    "sound",
+    "player",
+    "preview",
+    "ffmpeg"
+  ],
+  "activationEvents": [
+    "onCustomEditor:hearMp4.player"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "hearMp4.player",
+        "displayName": "HearMP4 Audio-Synced Video Player",
+        "selector": [
+          {
+            "filenamePattern": "*.mp4"
+          },
+          {
+            "filenamePattern": "*.mov"
+          },
+          {
+            "filenamePattern": "*.m4v"
+          },
+          {
+            "filenamePattern": "*.mkv"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "hearMp4.openWithHearMp4",
+        "title": "HearMP4: Play Video with Sound"
+      },
+      {
+        "command": "hearMp4.clearCache",
+        "title": "HearMP4: Clear Audio Decode Cache"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "hearMp4.openWithHearMp4",
+          "when": "resourceExtname == .mp4 || resourceExtname == .mov || resourceExtname == .m4v || resourceExtname == .mkv",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HearMP4",
+      "properties": {
+        "hearMp4.ffmpegPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional custom path to ffmpeg executable. Auto-detected from local Python imageio_ffmpeg or system PATH when empty."
+        },
+        "hearMp4.autoplay": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start playback when opening a video file."
+        },
+        "hearMp4.defaultFps": {
+          "type": "number",
+          "default": 24,
+          "minimum": 1,
+          "maximum": 120,
+          "description": "Frame rate used for single-frame stepping (-1f / +1f)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && npx vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}
